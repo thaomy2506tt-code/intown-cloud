@@ -18,7 +18,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#7ec3ff
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="town" data-start="0" data-width="1080" data-height="1920" data-duration="__DUR__" data-fps="30">
+<div id="root" data-composition-id="town" data-start="0" data-width="1080" data-height="1920" data-duration="__DUR__" data-fps="24">
   <canvas id="gl" width="1080" height="1920"></canvas><div id="vig"></div><div id="cap"></div><div id="cta">COMMENT A OR B</div><div id="flash"></div>
 </div>
 <script type="module">
@@ -100,8 +100,8 @@ const fill=new THREE.PointLight(0xfff1e0,0,10,1.4); fill.position.set(0,2.8,3.4)
 
 const shirts=[0x0d53a3,0xc4281c,0x007a3d,0xf5cd30,0x7c5cbf,0xff6b35], pantsCols=[0x4b974b,0x0d53a3,0x1b2a35,0xa71919,0x6b4fa1,0x8a5a2b];
 const folks=[[-1.6,-1.6],[1.6,-2.1],[-2.5,-4.4],[2.4,-5],[0,-6.6],[-1.3,-9]].map(([x,z],i)=>{ const p=person({shirt:shirts[i],pants:pantsCols[i],wear:S.accessory}); p.g.position.set(x,0,z); town.add(p.g); return Object.assign(p,{x,z,i}); });
-const hero=person({shirt:new THREE.Color(S.heroShirt||'#0d53a3').getHex(),pants:0x4b974b,hair:0x4a2c18}); scene.add(hero.g);
-const boss=person({shirt:0xc4281c,pants:0x1b2a35,hair:0x111111,wear:S.accessory,s:1.45}); scene.add(boss.g);
+const hero=person({shirt:new THREE.Color(S.heroShirt||'#0d53a3').getHex(),pants:0x4b974b}); scene.add(hero.g);
+const boss=person({shirt:0xc4281c,pants:0x1b2a35,wear:S.accessory,s:1.45}); scene.add(boss.g);
 if(boss.item) for(let i=1;i<3;i++){ const extra=accessory(S.accessory); extra.position.set(0,.9+i*(S.accessory==='tophat'?.62:.46),0); extra.scale.setScalar(1-i*.18); boss.head.add(extra); }
 // the dog
 const dog=new THREE.Group(); town.add(dog);
