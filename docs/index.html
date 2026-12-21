@@ -14,7 +14,6 @@
   video { width: min(100%, 460px); max-height: 82vh; border-radius: 14px; background: #000; box-shadow: 0 12px 40px #0008; }
   .bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 14px 16px 28px; }
   a.btn { color: #fff; text-decoration: none; background: #2a2450; border: 1px solid #4d4485; border-radius: 10px; padding: 9px 14px; font-size: 13px; }
-  a.btn:hover { background: #3a3268; }
   .note { text-align: center; color: #8e88b8; font-size: 12px; padding: 0 16px 20px; }
 </style>
 </head>
@@ -24,31 +23,13 @@
   <div class="sub">Bản xem nhanh — dọc 1080×1920, giọng tiếng Việt</div>
 </header>
 <div class="stage">
-  <video id="v" controls playsinline poster="poster.png" src="video/in_this_town.mp4"></video>
+  <video controls playsinline poster="poster.png" src="video/in_this_town.mp4"></video>
 </div>
 <div class="bar">
   <a class="btn" href="https://github.com/thaomy2506tt-code/intown-cloud/blob/main/story.json" target="_blank" rel="noopener">📝 Kịch bản story.json</a>
   <a class="btn" href="https://github.com/thaomy2506tt-code/intown-cloud/actions/workflows/render.yml" target="_blank" rel="noopener">▶️ Chạy render mới</a>
   <a class="btn" href="video/in_this_town.mp4" target="_blank" rel="noopener">⬇️ Tải MP4</a>
 </div>
-<div class="note" id="note">Mỗi lần render xong, workflow sẽ tự thay phim ở đây bằng bản mới nhất.</div>
-<div class="note" id="live" style="color:#ffd23f;font-weight:600"></div>
-<script>
-  const v = document.getElementById('v');
-  v.addEventListener('loadedmetadata', () => {
-    const s = Math.round(v.duration);
-    document.getElementById('note').textContent =
-      `Đang phát: in_this_town.mp4 · ${Math.floor(s/60)} phút ${String(s%60).padStart(2,'0')} giây · tự cập nhật sau mỗi lần render`;
-  });
-  async function poll() {
-    try {
-      const p = await (await fetch('video/progress.json?t=' + Date.now())).json();
-      document.getElementById('live').textContent =
-        p.status === 'rendering' ? `🔴 Đang render "${p.clip}" · cập nhật ${p.updated}` : '';
-    } catch (e) {}
-  }
-  setInterval(poll, 20000);
-  poll();
-</script>
+<div class="note">Phim mới tự thay trên trang sau mỗi lần render xong.</div>
 </body>
 </html>
