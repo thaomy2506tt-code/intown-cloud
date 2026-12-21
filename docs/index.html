@@ -32,6 +32,7 @@
   <a class="btn" href="video/in_this_town.mp4" target="_blank" rel="noopener">⬇️ Tải MP4</a>
 </div>
 <div class="note" id="note">Mỗi lần render xong, workflow sẽ tự thay phim ở đây bằng bản mới nhất.</div>
+<div class="note" id="live" style="color:#ffd23f;font-weight:600"></div>
 <script>
   const v = document.getElementById('v');
   v.addEventListener('loadedmetadata', () => {
@@ -39,6 +40,15 @@
     document.getElementById('note').textContent =
       `Đang phát: in_this_town.mp4 · ${Math.floor(s/60)} phút ${String(s%60).padStart(2,'0')} giây · tự cập nhật sau mỗi lần render`;
   });
+  async function poll() {
+    try {
+      const p = await (await fetch('video/progress.json?t=' + Date.now())).json();
+      document.getElementById('live').textContent =
+        p.status === 'rendering' ? `🔴 Đang render "${p.clip}" · cập nhật ${p.updated}` : '';
+    } catch (e) {}
+  }
+  setInterval(poll, 20000);
+  poll();
 </script>
 </body>
 </html>
