@@ -1,7 +1,7 @@
 {
   "town": "Thị trấn Vương Miện",
   "accessory": "crown",
-  "heroShirt": "#a9d6a4",
+  "heroShirt": "#0d53a3",
   "voice": "vi-VN-NamMinhNeural",
   "choices": ["ĐỘI NÓ", "GIẤU NÓ"],
   "lines": [
