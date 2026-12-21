@@ -1,0 +1,16 @@
+{
+  "town": "Thị trấn Vương Miện",
+  "accessory": "crown",
+  "heroShirt": "#a9d6a4",
+  "voice": "vi-VN-NamMinhNeural",
+  "choices": ["ĐỘI NÓ", "GIẤU NÓ"],
+  "lines": [
+    {"shot": "town", "text": "Ở thị trấn này, ai sinh ra cũng được đội một chiếc vương miện."},
+    {"shot": "hero", "text": "Trừ mình ra."},
+    {"shot": "dog", "text": "Ngay cả con chó cũng có một chiếc."},
+    {"shot": "folks", "text": "Và họ chẳng bao giờ để mình quên điều đó."},
+    {"shot": "boss", "text": "Còn thị trưởng thì có tới ba chiếc."},
+    {"shot": "glow", "text": "Rồi một đêm nọ, một chiếc vương miện rơi từ trên trời xuống."},
+    {"shot": "choice", "text": "A, đội nó lên. Hay B, giấu nó đi?"}
+  ]
+}

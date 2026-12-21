@@ -1,0 +1,86 @@
+name: Render In This Town
+
+on:
+  workflow_dispatch:
+    inputs:
+      accessory:
+        description: "Phụ kiện mọi người trong thị trấn có"
+        required: true
+        default: "crown"
+        type: choice
+        options:
+          - crown
+          - tophat
+          - shades
+          - balloon
+      voice:
+        description: "Giọng đọc"
+        required: true
+        default: "vi-VN-NamMinhNeural"
+        type: choice
+        options:
+          - vi-VN-NamMinhNeural
+          - vi-VN-HoaiMyNeural
+          - en-US-AndrewMultilingualNeural
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-video
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install tools
+        run: |
+          pip install edge-tts
+          ffmpeg -version >/dev/null 2>&1 || sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Apply accessory and voice
+        env:
+          ACCESSORY: ${{ inputs.accessory }}
+          VOICE: ${{ inputs.voice }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          with open("story.json", encoding="utf8") as f:
+              story = json.load(f)
+          story["accessory"] = os.environ["ACCESSORY"]
+          story["voice"] = os.environ["VOICE"]
+          with open("story.json", "w", encoding="utf8") as f:
+              json.dump(story, f, ensure_ascii=False, indent=2)
+          print("accessory:", story["accessory"], "| voice:", story["voice"])
+          PY
+
+      - name: Install HyperFrames browser
+        env:
+          DO_NOT_TRACK: "1"
+          HYPERFRAMES_NO_TELEMETRY: "1"
+        run: npx --yes hyperframes@0.9.49 browser ensure
+
+      - name: Render video
+        env:
+          DO_NOT_TRACK: "1"
+          HYPERFRAMES_NO_TELEMETRY: "1"
+        run: python3 make.py story.json out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: in-this-town-video
+          path: out/in_this_town.mp4
+          if-no-files-found: error
+          retention-days: 7
