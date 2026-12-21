@@ -72,23 +72,11 @@ jobs:
           HYPERFRAMES_NO_TELEMETRY: "1"
         run: npx --yes hyperframes@0.9.49 browser ensure
 
-      - name: Render video (live status on GitHub Pages)
+      - name: Render video
         env:
           DO_NOT_TRACK: "1"
           HYPERFRAMES_NO_TELEMETRY: "1"
-          GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          (
-            while true; do
-              python3 tools/live_publish.py --status rendering --clip in_this_town || true
-              sleep 45
-            done
-          ) & LIVE=$!
-          trap 'kill $LIVE 2>/dev/null || true' EXIT
-          python3 make.py story.json out
-          kill $LIVE 2>/dev/null || true
-          wait $LIVE 2>/dev/null || true
-          python3 tools/live_publish.py --status done --clip in_this_town || true
+        run: python3 make.py story.json out
 
       - uses: actions/upload-artifact@v4
         with:
@@ -103,6 +91,7 @@ jobs:
           cp out/in_this_town.mp4 docs/video/in_this_town.mp4
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main || true
           git add -f docs/video/in_this_town.mp4
           if ! git diff --cached --quiet; then
             git commit -m "Update video on Pages [skip ci]"
