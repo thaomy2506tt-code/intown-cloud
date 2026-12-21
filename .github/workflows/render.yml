@@ -24,7 +24,7 @@ on:
           - en-US-AndrewMultilingualNeural
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: render-video
@@ -85,15 +85,3 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-      - name: Publish video to GitHub Pages
-        run: |
-          mkdir -p docs/video
-          cp out/in_this_town.mp4 docs/video/in_this_town.mp4
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git pull --rebase origin main || true
-          git add -f docs/video/in_this_town.mp4
-          if ! git diff --cached --quiet; then
-            git commit -m "Update video on Pages [skip ci]"
-            git push origin HEAD:main
-          fi
